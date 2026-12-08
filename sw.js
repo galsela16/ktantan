@@ -1,4 +1,4 @@
-const CACHE = 'ktantan-v2-1';
+const CACHE = 'ktantan-v2-2';
 const ASSETS = ['index.html', 'cloud.js', 'config.js', 'supabase.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']
   .map(path => new URL(path, self.registration.scope).href);
 
