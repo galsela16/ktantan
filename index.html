@@ -55,6 +55,28 @@ body:has(#settings:not(.hidden)) .account-panel {margin:12px auto 0}
   .mode-banner {padding-inline-end:92px}
   .mode-orbit {width:105px;height:105px}
 }
+
+body:not(.dark) {
+  background:radial-gradient(ellipse at 50% 30%,#fff0d8 0,#f9eee7 58%,#eeeaf3 100%) fixed;
+  isolation:isolate;
+}
+body:not(.dark)::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  margin-inline:auto;
+  width:min(100%,830px);
+  background:linear-gradient(#fff8ed15,#fff8ed15),
+    url("./dinosaur-background.jpg") center top / 100% 103% no-repeat;
+  pointer-events:none;
+  z-index:-1;
+}
+body:not(.dark) .nav {background:#fff6ebdc}
+@media (min-width:720px) {
+  body:not(.dark)::before {
+    mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);
+  }
+}
 </style></head><body>
 <section id="accountPanel" class="card account-panel hidden" aria-label="יומן משפחתי">
   <h2>קטנטן · יומן משפחתי</h2>
