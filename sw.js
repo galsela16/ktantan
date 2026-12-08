@@ -1,5 +1,5 @@
-const CACHE = 'ktantan-v2-5';
-const ASSETS = ['index.html', 'cloud.js', 'config.js', 'supabase.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'dinosaur-wide.jpg', 'dinosaur-portrait.jpg']
+const CACHE = 'ktantan-v2-6';
+const ASSETS = ['index.html', 'cloud.js', 'config.js', 'supabase.js', 'manifest.webmanifest', 'ktantan-logo-32.png', 'ktantan-logo-192.png', 'ktantan-logo-512.png', 'dinosaur-wide.jpg', 'dinosaur-portrait.jpg']
   .map(path => new URL(path, self.registration.scope).href);
 
 self.addEventListener('install', event => {
