@@ -57,23 +57,51 @@ body:has(#settings:not(.hidden)) .account-panel {margin:12px auto 0}
 }
 
 body:not(.dark) {
-  background:radial-gradient(ellipse at 50% 30%,#fff0d8 0,#f9eee7 58%,#eeeaf3 100%) fixed;
+  background:#fff3e7;
   isolation:isolate;
 }
 body:not(.dark)::before {
   content:"";
   position:fixed;
   inset:0;
-  background:linear-gradient(#fff8ed15,#fff8ed15),
-    url("./dinosaur-background.jpg") center top / 100% 103% no-repeat;
+  background:linear-gradient(#fff9f01a,#fff9f01a),
+    url("./dinosaur-portrait.jpg") center / cover no-repeat;
   pointer-events:none;
   z-index:-1;
 }
 body:not(.dark) .nav {background:transparent}
 @media (min-aspect-ratio: 4/5) {
   body:not(.dark)::before {
-    background-size:cover;
-    background-position:center 50%;
+    background-image:linear-gradient(#fff9f01a,#fff9f01a),url("./dinosaur-wide.jpg");
+  }
+}
+:root {
+  --button-shadow:0 2px 0 #38255726,0 5px 11px #3825571f;
+  --button-raised:0 3px 0 #38255720,0 8px 15px #38255726;
+}
+body.dark {
+  --button-shadow:0 2px 0 #130d20b0,0 5px 11px #130d2080;
+  --button-raised:0 3px 0 #130d20b0,0 8px 15px #130d2080;
+}
+:is(.mode-picker button,.primary,.secondary,.iconBtn,.dateRow button,button.pill):enabled {
+  box-shadow:var(--button-shadow);
+}
+@media (hover:hover) and (pointer:fine) {
+  :is(.mode-picker button,.primary,.secondary,.iconBtn,.dateRow button,button.pill):enabled:hover {
+    box-shadow:var(--button-raised);
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :is(.mode-picker button,.primary,.secondary,.iconBtn,.dateRow button,button.pill) {
+    transition:transform 150ms ease,box-shadow 150ms ease;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    :is(.mode-picker button,.primary,.secondary,.iconBtn,.dateRow button,button.pill):enabled:hover {
+      transform:translateY(-2px);
+    }
+  }
+  :is(.mode-picker button,.primary,.secondary,.iconBtn,.dateRow button,button.pill):enabled:active {
+    transform:translateY(1px);
   }
 }
 </style></head><body>
