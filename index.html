@@ -64,17 +64,16 @@ body:not(.dark)::before {
   content:"";
   position:fixed;
   inset:0;
-  margin-inline:auto;
-  width:min(100%,830px);
   background:linear-gradient(#fff8ed15,#fff8ed15),
     url("./dinosaur-background.jpg") center top / 100% 103% no-repeat;
   pointer-events:none;
   z-index:-1;
 }
-body:not(.dark) .nav {background:#fff6ebdc}
-@media (min-width:720px) {
+body:not(.dark) .nav {background:transparent}
+@media (min-aspect-ratio: 4/5) {
   body:not(.dark)::before {
-    mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);
+    background-size:cover;
+    background-position:center 50%;
   }
 }
 </style></head><body>
