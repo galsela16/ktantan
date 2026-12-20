@@ -105,6 +105,73 @@ body.dark {
     transform:translateY(1px);
   }
 }
+
+/* Shared activity timeline */
+.tl-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 15px}
+.tl-heading h2{font-size:29px;font-weight:800;letter-spacing:-1px;margin-bottom:4px}
+.tl-heading>.pill{min-height:40px}
+.tl-period{display:flex;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px;gap:4px;margin-bottom:11px;box-shadow:var(--shadow)}
+.tl-period button{flex:1;min-height:43px;border-radius:13px;font-size:14px;font-weight:700;color:var(--muted);padding:7px 4px}
+.tl-period button[aria-pressed=true]{background:var(--soft);color:var(--accent)}
+.tl-controls{margin-bottom:15px}
+.tl-controls button:disabled{opacity:.35}
+.tl-custom{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;margin-bottom:15px}
+.tl-custom>div{min-width:0}
+.tl-custom label{margin:0 0 5px}
+.tl-custom input{font-size:12px;padding:8px 5px;min-width:0;width:100%}
+.tl-feed{--tl-color:#8a60bb;--tl-soft:#f0e7ff;--tl-ink:#4d327c}
+.tl-bottle{--tl-color:#d58151;--tl-soft:#ffe9db;--tl-ink:#813f21}
+.tl-diaper{--tl-color:#4eab87;--tl-soft:#ddf5ea;--tl-ink:#245441}
+.tl-pump{--tl-color:#cf78a4;--tl-soft:#ffe4ef;--tl-ink:#783356}
+.tl-sleep{--tl-color:#738ed1;--tl-soft:#e4ecff;--tl-ink:#324984}
+body.dark .tl-feed{--tl-soft:#46355f;--tl-ink:#e1ccff}
+body.dark .tl-bottle{--tl-soft:#51372e;--tl-ink:#ffcead}
+body.dark .tl-diaper{--tl-soft:#25463b;--tl-ink:#b2f2d6}
+body.dark .tl-pump{--tl-soft:#503346;--tl-ink:#fac1df}
+body.dark .tl-sleep{--tl-soft:#303d60;--tl-ink:#cdd8ff}
+.tl-summary{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:0 0 14px}
+.tl-metric{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:18px;min-height:98px;padding:11px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;box-shadow:var(--shadow)}
+.tl-metric:nth-last-child(-n+2){grid-column:span 3;min-height:86px}
+.tl-metric-icon{display:grid;place-items:center;align-self:center;background:var(--tl-soft);color:var(--tl-ink);border-radius:10px;width:29px;height:29px;font-size:18px}
+.tl-metric strong{font-size:23px;line-height:1.1;color:var(--tl-ink);font-variant-numeric:tabular-nums}
+.tl-metric-label{color:var(--muted);font-size:11px;line-height:1.25}
+.tl-chart-card{padding:16px 12px 13px}
+.tl-chart-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.tl-now-key{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.tl-now-key i{height:10px;width:2px;background:var(--accent);display:inline-block}
+.tl-plot{display:grid;gap:8px}
+.tl-plot-row{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:8px}
+.tl-axis-row{margin-bottom:3px}
+.tl-axis{height:28px;position:relative;direction:ltr;margin:0 6px}
+.tl-axis-label{position:absolute;top:0;transform:translateX(-50%);font-size:10px;line-height:1.15;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl-axis-label small{display:block;font-size:9px}
+.tl-axis-label.first{transform:none}
+.tl-axis-label.last{transform:translateX(-100%)}
+.tl-lane-label{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--tl-ink,var(--muted));white-space:nowrap}
+.tl-lane-label>span:first-child{font-size:17px}
+.tl-lane{position:relative;height:34px;direction:ltr;background:var(--tl-soft);border-radius:9px;margin:0 6px;overflow:visible}
+.tl-gridline{position:absolute;top:0;bottom:0;border-left:1px dashed color-mix(in srgb,var(--tl-color) 30%,transparent);pointer-events:none}
+.tl-mark{position:absolute;display:block;z-index:2;border:0;background:var(--tl-color);top:6px;height:22px;cursor:pointer;padding:0;box-shadow:0 1px 3px #0002}
+.tl-bar{min-width:4px;border-radius:7px;max-width:100%}
+.tl-point{top:9px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);border:2px solid var(--card)}
+.tl-active{outline:2px dashed var(--tl-ink);outline-offset:1px}
+.tl-now{position:absolute;top:-3px;bottom:-3px;border-left:2px solid var(--accent);z-index:1;pointer-events:none;opacity:.8}
+.tl-chart-caption{margin-top:12px;line-height:1.4}
+.tl-event-heading{margin:22px 2px 10px}
+.tl-events{display:grid;gap:10px}
+.tl-date-group{font-size:13px;color:var(--muted);font-weight:700;margin:7px 2px 2px}
+.tl-event{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;position:relative;align-items:start}
+.tl-event:has(+.tl-event)::after{position:absolute;top:42px;bottom:-10px;right:19px;content:"";width:2px;background:var(--line)}
+.tl-event-icon{width:40px;height:40px;display:grid;place-items:center;font-size:21px;background:var(--tl-soft);border:1px solid var(--line);border-radius:16px;color:var(--tl-ink);position:relative;z-index:1}
+.tl-event-card{width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--tl-color);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;min-height:65px;min-width:0}
+.tl-event-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tl-event-top strong{font-size:16px;color:var(--tl-ink)}
+.tl-event-time{direction:ltr;text-align:left;unicode-bidi:isolate;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl-event-desc{font-size:13px;color:var(--ink)}
+.tl-event-note{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.tl-live-label{background:var(--tl-soft);color:var(--tl-ink);border-radius:7px;font-size:11px;font-weight:700;padding:3px 7px;align-self:flex-start}
+.tl-empty{text-align:center;color:var(--muted);padding:22px 10px;background:var(--card);border-radius:16px;border:1px solid var(--line)}
+@media(max-width:365px){.tl-plot-row{grid-template-columns:54px minmax(0,1fr);gap:5px}.tl-lane-label{font-size:11px}.tl-axis-label{font-size:9px}.tl-summary{gap:5px}.tl-metric strong{font-size:19px}.tl-metric{padding:8px 4px}}
 </style></head><body>
 <section id="accountPanel" class="card account-panel hidden" aria-label="יומן משפחתי">
   <div class="brand account-brand"><img class="brand-mark" src="./ktantan-logo-192.png" alt="" width="54" height="54"><h2>קטנטן · יומן משפחתי</h2></div>
@@ -164,8 +231,29 @@ body.dark {
   <div class="card" id="recent"></div>
 </section>
 <section id="history" class="hidden"><div class="dateRow"><button onclick="shiftDay(-1)" aria-label="יום קודם">→</button><input type="date" id="dayInput" aria-label="בחירת תאריך"><button onclick="shiftDay(1)" aria-label="יום הבא">←</button></div><div class="card"><h2>סיכום היום הנבחר</h2><div class="stats mode-stats" id="dayStats"></div></div><h2 id="journalTitle" class="sectionTitle"></h2><div class="card" id="dayEntries"></div></section>
-<section id="settings" class="hidden settings"><div class="card"><h2>פרופיל התינוק</h2><label for="nameInput">שם או כינוי</label><input id="nameInput" maxlength="40" placeholder="קטנטן"><button class="primary wide" onclick="saveName()">שמירת שם</button></div><div class="card"><h2>הנתונים שלכם</h2><p data-local-only class="muted" style="margin-top:8px">הגרסה הזו שומרת נתונים בדפדפן במכשיר הנוכחי בלבד. אין עדיין סנכרון בין הורים.</p><button class="secondary wide" onclick="exportData()">ייצוא גיבוי</button><button class="secondary wide" data-local-only onclick="$('importFile').click()">שחזור מגיבוי</button><button id="cloudImport" class="secondary wide hidden" onclick="$('importFile').click()">הוספת רשומות מגיבוי ליומן המשותף</button><input class="hidden" id="importFile" type="file" accept=".json,application/json"><div class="notice">גיבוי כולל את היסטוריית הפעילות. מומלץ לשמור אותו במקום פרטי.</div><button class="danger wide" data-local-only onclick="clearData()">מחיקת כל הנתונים</button></div><p class="tiny center">קטנטן · גרסה 2.9 · כלי לתיעוד בלבד, לא להמלצות רפואיות.</p></section></main>
-<nav class="nav"><div class="navInner"><button class="active" data-page="home" onclick="go('home')"><span aria-hidden="true">⌂</span>מעקב</button><button data-page="history" onclick="go('history')"><span aria-hidden="true">▤</span>יומן</button><button data-page="settings" onclick="go('settings')"><span aria-hidden="true">⚙</span>הגדרות</button></div></nav>
+
+<section id="timeline" class="hidden">
+  <div class="tl-heading">
+    <div><h2>ציר הזמן</h2><p id="tlRangeLabel" class="muted"></p></div>
+    <button class="pill" type="button" onclick="tlToday()">היום</button>
+  </div>
+  <div class="tl-period" role="group" aria-label="טווח זמן">
+    <button type="button" data-tl-mode="day" aria-pressed="true" onclick="tlSetMode('day')">יום</button>
+    <button type="button" data-tl-mode="recent" aria-pressed="false" onclick="tlSetMode('recent')">24 שעות</button>
+    <button type="button" data-tl-mode="custom" aria-pressed="false" onclick="tlSetMode('custom')">טווח מותאם</button>
+  </div>
+  <div id="tlDayControls" class="dateRow tl-controls"><button type="button" onclick="tlShift(-1)" aria-label="יום קודם">→</button><input type="date" id="tlDate" aria-label="תאריך ציר הזמן"><button type="button" id="tlNext" onclick="tlShift(1)" aria-label="יום הבא">←</button></div>
+  <div id="tlCustomControls" class="card tl-custom hidden"><div><label for="tlFrom">מתאריך ושעה</label><input type="datetime-local" id="tlFrom"></div><div><label for="tlTo">עד תאריך ושעה</label><input type="datetime-local" id="tlTo"></div></div>
+  <p id="tlInvalid" class="card tl-empty hidden" role="status">שעת הסיום צריכה להיות אחרי שעת ההתחלה.</p>
+  <div id="tlContent">
+    <div class="tl-summary" id="tlSummary"></div>
+    <div class="card tl-chart-card"><div class="tl-chart-heading"><h3>פעילות לאורך הטווח</h3><span id="tlNowKey" class="tl-now-key"><i></i> עכשיו</span></div><div id="tlPlot" class="tl-plot" aria-label="תזמון הפעילויות"></div><p class="tiny tl-chart-caption">הפסים מציינים את טווח הפעילות; משך ההנקה בפועל מופיע בפרטים.</p></div>
+    <div class="row tl-event-heading"><h3>כל הפעילויות</h3><span id="tlCount" class="muted"></span></div>
+    <div id="tlEvents" class="tl-events"></div>
+  </div>
+</section>
+<section id="settings" class="hidden settings"><div class="card"><h2>פרופיל התינוק</h2><label for="nameInput">שם או כינוי</label><input id="nameInput" maxlength="40" placeholder="קטנטן"><button class="primary wide" onclick="saveName()">שמירת שם</button></div><div class="card"><h2>הנתונים שלכם</h2><p data-local-only class="muted" style="margin-top:8px">הגרסה הזו שומרת נתונים בדפדפן במכשיר הנוכחי בלבד. אין עדיין סנכרון בין הורים.</p><button class="secondary wide" onclick="exportData()">ייצוא גיבוי</button><button class="secondary wide" data-local-only onclick="$('importFile').click()">שחזור מגיבוי</button><button id="cloudImport" class="secondary wide hidden" onclick="$('importFile').click()">הוספת רשומות מגיבוי ליומן המשותף</button><input class="hidden" id="importFile" type="file" accept=".json,application/json"><div class="notice">גיבוי כולל את היסטוריית הפעילות. מומלץ לשמור אותו במקום פרטי.</div><button class="danger wide" data-local-only onclick="clearData()">מחיקת כל הנתונים</button></div><p class="tiny center">קטנטן · גרסה 3.0 · כלי לתיעוד בלבד, לא להמלצות רפואיות.</p></section></main>
+<nav class="nav"><div class="navInner"><button class="active" data-page="home" onclick="go('home')"><span aria-hidden="true">⌂</span>מעקב</button><button data-page="history" onclick="go('history')"><span aria-hidden="true">▤</span>יומן</button><button data-page="timeline" onclick="go('timeline')"><span aria-hidden="true">◷</span>ציר זמן</button><button data-page="settings" onclick="go('settings')"><span aria-hidden="true">⚙</span>הגדרות</button></div></nav>
 <div id="modal" class="overlay hidden" onclick="if(event.target===this)closeSheet()"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="row"><h2 id="sheetTitle"></h2><button onclick="closeSheet()" aria-label="סגירה">×</button></div><form id="entryForm"><div id="fields"></div><button type="button" id="resumeBtn" class="secondary wide hidden" style="margin-top:16px" onclick="resumeFeed()">המשך טיימר הנקה</button><div class="formActions"><button type="submit" class="primary">שמירה</button><button type="button" class="secondary" onclick="closeSheet()">ביטול</button></div><button type="button" id="deleteBtn" class="danger wide hidden" style="margin-top:12px" onclick="deleteEntry()">מחיקת רשומה</button></form></div></div><div id="toast" class="toast hidden" role="status"></div>
 <script src="./config.js"></script>
 <script defer src="./supabase.js"></script>
@@ -279,7 +367,7 @@ function tick(){const f=db.feed;if(f){const t=totals(f);$('feedClock').textConte
   }
   tickMode();}
 function desc(e){switch(e.type){case'feed':return `${sideName(e.side)} · ${dur(e.duration)}${e.side==='both'?` (י׳ ${dur(e.right)} / ש׳ ${dur(e.left)})`:''}`;case'bottle':return `${e.amount} מ״ל · ${e.milk||'חלב'}`;case'diaper':return e.kind;case'pump':return `${e.amount} מ״ל · ${sideName(e.side)} · ${dur(e.duration)}`;case'sleep':return dur(e.duration);default:return '';}}function renderList(id,entries){const root=$(id);root.replaceChildren();if(!entries.length){const p=document.createElement('p');p.className='empty';p.textContent='אין עדיין פעילות לתצוגה';root.append(p);return;}for(const e of entries){const r=document.createElement('div');r.className='entry';const i=document.createElement('div');i.className='entryIcon';i.textContent=icons[e.type];const b=document.createElement('div');b.className='entryText';const title=document.createElement('strong');title.textContent=['feed','sleep'].includes(e.type)?names[e.type]:names[e.type]+' · '+time(e.start);const p=document.createElement('p');p.textContent=desc(e)+(e.note?' · '+e.note:'');b.append(title);if(['feed','sleep'].includes(e.type)){const times=document.createElement('p');times.textContent=timedRange(e);b.append(times);}b.append(p);const btn=document.createElement('button');btn.type='button';btn.textContent=ongoingResume(e.id)?'בהמשך כעת':'עריכה';btn.disabled=ongoingResume(e.id);btn.onclick=()=>openEntry(e.type,e.id);r.append(i,b,btn);root.append(r);}}function renderMetrics(id,items){const root=$(id);root.replaceChildren();for(const [v,l] of items){const box=document.createElement('div');box.className='stat';const b=document.createElement('b');b.textContent=v;const span=document.createElement('span');span.className='tiny';span.textContent=l;box.append(b,span);root.append(box);}}
-function render(){document.body.classList.toggle('dark',db.dark);$('themeBtn').textContent=db.dark?'☀':'☾';$('babyTitle').textContent=db.name||'קטנטן';$('nameInput').value=db.name||'';$('todayLabel').textContent=new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});const all=sorted();renderMode(all);renderJournal(all);tick();}function go(p){page=p;$('modePicker').classList.toggle('hidden',p==='settings');for(const id of ['home','history','settings'])$(id).classList.toggle('hidden',id!==p);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();window.scrollTo(0,0);}function shiftDay(n){const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);day=localDay(d);render();}$('dayInput').onchange=e=>{if(e.target.value){day=e.target.value;render();}};$('themeBtn').onclick=()=>{db.dark=!db.dark;save();render();};function saveName(){db.name=$('nameInput').value.trim().slice(0,40);save();render();if(cloud.localMode)toast('השם נשמר');}
+function render(){document.body.classList.toggle('dark',db.dark);$('themeBtn').textContent=db.dark?'☀':'☾';$('babyTitle').textContent=db.name||'קטנטן';$('nameInput').value=db.name||'';$('todayLabel').textContent=new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});const all=sorted();renderMode(all);renderJournal(all);if(page==='timeline')renderTimeline();tick();}function go(p){page=p;$('modePicker').classList.toggle('hidden',p==='settings'||p==='timeline');for(const id of ['home','history','timeline','settings'])$(id).classList.toggle('hidden',id!==p);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();window.scrollTo(0,0);}function shiftDay(n){const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);day=localDay(d);render();}$('dayInput').onchange=e=>{if(e.target.value){day=e.target.value;render();}};$('themeBtn').onclick=()=>{db.dark=!db.dark;save();render();};function saveName(){db.name=$('nameInput').value.trim().slice(0,40);save();render();if(cloud.localMode)toast('השם נשמר');}
 const field=(label,id,type='text',extra='')=>`<label for="${id}">${label}</label><input id="${id}" type="${type}" ${extra}>`;const select=(label,id,options)=>`<label for="${id}">${label}</label><select id="${id}">${options.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>`;const sideOpts=[['right','ימין'],['left','שמאל'],['both','שני הצדדים']];function openEntry(type,id=null){if(ongoingResume(id)){toast('ההנקה הזו פעילה כרגע. סיימו את הטיימר לפני העריכה.');return;}entryType=type;editing=id;feedEditTiming=null;cloud.rememberEdit(id);const e=db.entries.find(x=>x.id===id);$('sheetTitle').textContent=(id?'עריכת ':'הוספת ')+names[type];let html=field('תאריך ושעת התחלה','fStart','datetime-local',type==='feed'?'required step="1"':'required');if(type==='feed'){html+=field('תאריך ושעת סיום','fEnd','datetime-local','required step="1"')+select('שעה שנשארת קבועה בשינוי משך','fAnchor',[['start','שעת התחלה'],['end','שעת סיום']])+field('משך צד ימין (דקות)','fRight','number','min="0" max="1440" step="0.01" required')+field('משך צד שמאל (דקות)','fLeft','number','min="0" max="1440" step="0.01" required')+select('צד אחרון','fLast',[['right','ימין'],['left','שמאל']]);}if(type==='bottle')html+=field('כמות במ״ל','fAmount','number','min="1" max="2000" step="1" required')+select('סוג חלב','fMilk',[['חלב אם','חלב אם'],['תמ״ל','תמ״ל'],['אחר','אחר']]);if(type==='diaper')html+=select('סוג החיתול','fKind',[['פיפי','פיפי'],['קקי','קקי'],['פיפי וקקי','פיפי וקקי']]);if(type==='pump')html+=select('צד','fSide',sideOpts)+field('כמות במ״ל','fAmount','number','min="0" max="2000" step="1" required')+field('משך בדקות','fDuration','number','min="0" max="1440" step="0.01" required');if(type==='sleep')html+=field('שעת סיום','fEnd','datetime-local','required');html+=field('הערה (לא חובה)','fNote','text','maxlength="250"');$('fields').innerHTML=html;const now=Date.now(),start=e?.start||(page==='history'&&day!==localDay(now)?new Date(day+'T'+localInput(now).slice(11)).getTime():now);$('fStart').value=type==='feed'?feedInput(start):localInput(start);$('fStart').max=type==='feed'?feedInput(now):localInput(now);const val=(id,v)=>{if($(id))$(id).value=v;};val('fNote',e?.note||'');val('fRight',e?Math.round((e.right||0)/600)/100:0);val('fLeft',e?Math.round((e.left||0)/600)/100:0);val('fLast',e&&type==='feed'?lastFeedSide(e):'right');val('fAmount',e?.amount??'');val('fMilk',e?.milk||'חלב אם');val('fKind',e?.kind||'פיפי');val('fSide',e?.side||'both');val('fDuration',e?Math.round((e.duration||0)/600)/100:'');val('fEnd',type==='feed'?(e?feedInput(e.end):''):localInput(e?.end||start));if(type==='feed')initFeedTimeEditor(e,start);$('resumeBtn').classList.toggle('hidden',!(id&&type==='feed'));$('resumeBtn').disabled=!!db.feed;$('deleteBtn').classList.toggle('hidden',!id);$('modal').classList.remove('hidden');}function closeSheet(){$('modal').classList.add('hidden');editing=null;entryType=null;feedEditTiming=null;}$('entryForm').onsubmit=ev=>{ev.preventDefault();if(!cloud.canEdit(editing)){closeSheet();toast('הרשומה כבר השתנתה. פתחו אותה מחדש.');return;}if(ongoingResume(editing)){closeSheet();toast('ההנקה פעילה כרגע. יש לסיים אותה לפני העריכה.');return;}const type=entryType;const original=db.entries.find(x=>x.id===editing);const start=type==='feed'?readFeedTime('fStart',feedEditTiming?.start??original?.start):new Date($('fStart').value).getTime();if(!Number.isFinite(start)||start>Date.now()){toast('יש לבחור שעת התחלה שאינה בעתיד');return;}const e={type,start,end:start,note:$('fNote').value.trim()};const num=id=>Number($(id).value);if(type==='feed'){e.right=formFeedSide('fRight','right',original);e.left=formFeedSide('fLeft','left',original);e.duration=e.right+e.left;if(!e.duration){toast('יש להזין משך הנקה');return;}e.side=e.right&&e.left?'both':e.right?'right':'left';e.lastSide=e.side==='both'?$('fLast').value:e.side;e.end=readFeedTime('fEnd',feedEditTiming?.end??original?.end);if(!Number.isFinite(e.end)||e.end<=start){toast('שעת הסיום צריכה להיות אחרי ההתחלה');return;}if(e.duration>e.end-start+1000){toast('זמן ההנקה המצטבר לא יכול להיות ארוך מהזמן שבין ההתחלה לסיום');return;}}if(type==='bottle'){e.amount=num('fAmount');e.milk=$('fMilk').value;}if(type==='diaper')e.kind=$('fKind').value;if(type==='pump'){e.side=$('fSide').value;e.amount=num('fAmount');e.duration=Math.round(num('fDuration')*60000);e.end=start+e.duration;}if(type==='sleep'){e.end=new Date($('fEnd').value).getTime();if(!Number.isFinite(e.end)||e.end<=start){toast('שעת הסיום צריכה להיות אחרי ההתחלה');return;}e.duration=e.end-start;}if(e.end>Date.now()+60000){toast('שעת הסיום אינה יכולה להיות בעתיד');return;}if(editing){const ix=db.entries.findIndex(x=>x.id===editing);if(ix>=0)db.entries[ix]={...e,id:editing};save();render();if(cloud.localMode)toast(storageOK?'עודכן ביומן':'עודכן זמנית בלבד');}else add(e);closeSheet();};function deleteEntry(){if(ongoingResume(editing)){closeSheet();toast('ההנקה פעילה כרגע. יש לסיים אותה לפני המחיקה.');return;}if(!cloud.canEdit(editing)){closeSheet();toast('הרשומה כבר השתנתה. פתחו אותה מחדש.');return;}if(!editing||!confirm('למחוק את הרשומה?'))return;db.entries=db.entries.filter(e=>e.id!==editing);save();closeSheet();render();if(cloud.localMode)toast('הרשומה נמחקה');}
 function exportData(){const data={version:1,name:db.name,entries:db.entries,exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ktantan-backup-'+localDay(Date.now())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}function validEntry(e){if(!e||!Object.hasOwn(names,e.type)||typeof e.id!=='string'||!Number.isFinite(e.start)||!Number.isFinite(e.end)||e.end<e.start)return false;const nonneg=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;if(e.type==='feed')return nonneg(e.duration)&&nonneg(e.right)&&nonneg(e.left)&&['left','right','both'].includes(e.side);if(e.type==='pump')return nonneg(e.duration)&&nonneg(e.amount)&&['left','right','both'].includes(e.side);if(e.type==='bottle')return nonneg(e.amount);if(e.type==='sleep')return nonneg(e.duration);return ['פיפי','קקי','פיפי וקקי'].includes(e.kind);}$('importFile').onchange=async ev=>{try{const file=ev.target.files[0];if(!file)return;const data=JSON.parse(await file.text());if(data.version!==1||!Array.isArray(data.entries)||!data.entries.every(validEntry)||new Set(data.entries.map(e=>e.id)).size!==data.entries.length)throw Error();if(!cloud.localMode){cloud.importEntries(data.entries);return;}if(!confirm('להחליף את היומן המקומי בנתוני הגיבוי?'))return;db.entries=data.entries;db.name=typeof data.name==='string'?data.name.slice(0,40):'';db.feed=null;db.sleep=null;save();render();toast('הגיבוי שוחזר');}catch(e){toast('קובץ גיבוי לא תקין');}finally{ev.target.value='';}};function clearData(){if(!confirm('למחוק את כל הנתונים והטיימרים מהמכשיר? הפעולה אינה הפיכה ללא גיבוי.'))return;const dark=db.dark;db=fresh();db.dark=dark;save();render();toast('הנתונים נמחקו');}window.addEventListener('storage',e=>{if(cloud.localMode&&e.key===KEY&&e.newValue){try{db={...fresh(),...JSON.parse(e.newValue)};render();}catch{}}});setInterval(tick,1000);setInterval(()=>{if($('todayLabel').textContent!==new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'}))render();},30000);document.addEventListener('DOMContentLoaded',()=>{render();void cloud.start();});if('serviceWorker'in navigator&&(location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname)))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 const modes = {
@@ -349,4 +437,129 @@ function openModeHistory() {
   day = localDay(Date.now());
   go('history');
 }
+
+const tlTypes=['feed','bottle','diaper','pump','sleep'];
+let tlMode='day',tlDay=localDay(Date.now()),tlFrom=Date.now()-86400000,tlTo=Date.now();
+const tlDateFormat=t=>new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'});
+function tlEl(tag,cls,value){const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=value;return el;}
+function tlDayRange(date){const from=new Date(date+'T00:00:00');const to=new Date(from);to.setDate(to.getDate()+1);return [from.getTime(),to.getTime()];}
+function tlRange(now=Date.now()){if(tlMode==='recent')return [now-86400000,now+1];if(tlMode==='custom')return [tlFrom,tlTo];return tlDayRange(tlDay);}
+function tlTime(t,from,to){return localDay(from)===localDay(to-1)&&localDay(t)===localDay(from)?time(t):tlDateFormat(t)+' '+time(t);}
+function tlSetMode(value){
+  tlMode=value;
+  if(value==='day'){$('tlDate').max=localDay(Date.now());$('tlDate').value=tlDay;}
+  if(value==='custom'){$('tlFrom').value=localInput(tlFrom);$('tlTo').value=localInput(tlTo);}
+  document.querySelectorAll('[data-tl-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.tlMode===value)));
+  $('tlDayControls').classList.toggle('hidden',value!=='day');
+  $('tlCustomControls').classList.toggle('hidden',value!=='custom');
+  if(page==='timeline')renderTimeline();
+}
+function tlShift(n){const d=new Date(tlDay+'T12:00:00');d.setDate(d.getDate()+n);const value=localDay(d);if(value>localDay(Date.now()))return;tlDay=value;$('tlDate').value=value;renderTimeline();}
+function tlToday(){tlDay=localDay(Date.now());tlSetMode('day');}
+function tlApplyCustom(){
+  tlFrom=new Date($('tlFrom').value).getTime();tlTo=new Date($('tlTo').value).getTime();
+  renderTimeline();
+}
+function tlAllEntries(now){
+  let rows=db.entries.slice();
+  const f=db.feed;
+  if(f){
+    if(f.resumeId)rows=rows.filter(e=>e.id!==f.resumeId);
+    const t=totals(f);
+    rows.push({id:'active-feed',type:'feed',start:f.start,end:Math.max(f.start,f.since===null?(f.lastEnd??now):now),duration:t.right+t.left,right:t.right,left:t.left,side:t.right&&t.left?'both':t.left?'left':t.right?'right':f.side,active:true,paused:f.since===null});
+  }
+  if(db.sleep)rows.push({id:'active-sleep',type:'sleep',start:db.sleep.start,end:Math.max(db.sleep.start,now),duration:Math.max(0,now-db.sleep.start),active:true});
+  return rows;
+}
+function tlIsInterval(e){return ['feed','pump','sleep'].includes(e.type)&&Number.isFinite(e.end)&&e.end>e.start;}
+function tlOverlaps(e,from,to){return tlIsInterval(e)?e.start<to&&e.end>from:e.start>=from&&e.start<to;}
+function tlSelect(now,from,to){
+  return tlAllEntries(now).filter(e=>tlOverlaps(e,from,to)).sort((a,b)=>Math.max(a.start,from)-Math.max(b.start,from)||a.start-b.start);
+}
+function tlOpen(e){
+  if(!e.active){openEntry(e.type,e.id);return;}
+  mode=e.type;try{localStorage.setItem('ktantan.mode',mode);}catch{}go('home');
+}
+function tlSummary(entries,from,to){
+  const root=$('tlSummary');root.replaceChildren();
+  const count=t=>entries.filter(e=>e.type===t).length;
+  const amount=t=>entries.filter(e=>e.type===t).reduce((n,e)=>n+(Number(e.amount)||0),0);
+  const sleep=entries.filter(e=>e.type==='sleep').reduce((n,e)=>n+Math.max(0,Math.min(e.end,to)-Math.max(e.start,from)),0);
+  const values=[['feed',count('feed'),'הנקות'],['bottle',count('bottle'),'בקבוקים · '+amount('bottle')+' מ״ל'],['diaper',count('diaper'),'חיתולים'],['pump',count('pump'),'שאיבות'],['sleep',dur(sleep),'שינה בטווח']];
+  for(const [type,value,label] of values){
+    const tile=tlEl('div','tl-metric tl-'+type);tile.append(tlEl('span','tl-metric-icon',icons[type]),tlEl('strong','',value),tlEl('span','tl-metric-label',label));root.append(tile);
+  }
+}
+function tlPlot(entries,from,to,now){
+  const root=$('tlPlot');root.replaceChildren();
+  const span=to-from,pct=t=>Math.max(0,Math.min(100,(t-from)/span*100));
+  const axisRow=tlEl('div','tl-plot-row tl-axis-row');axisRow.append(tlEl('span','tl-lane-label',''));
+  const axis=tlEl('div','tl-axis');
+  const multiday=localDay(from)!==localDay(to-1);
+  for(let i=0;i<=4;i++){
+    const stamp=from+span*i/4;
+    const dayEnd=tlMode==='day'&&i===4;
+    const tick=tlEl('span','tl-axis-label'+(i===0?' first':i===4?' last':''));
+    tick.style.left=i*25+'%';
+    if(multiday)tick.append(tlEl('small','',tlDateFormat(stamp)));
+    tick.append(tlEl('span','',dayEnd?'24:00':time(stamp)));axis.append(tick);
+  }
+  axisRow.append(axis);root.append(axisRow);
+  for(const type of tlTypes){
+    const row=tlEl('div','tl-plot-row tl-'+type);
+    const label=tlEl('div','tl-lane-label');label.append(tlEl('span','',icons[type]),tlEl('span','',names[type]));row.append(label);
+    const lane=tlEl('div','tl-lane');
+    for(let i=1;i<4;i++){const line=tlEl('span','tl-gridline');line.style.left=i*25+'%';lane.append(line);}
+    for(const e of entries.filter(entry=>entry.type===type)){
+      const interval=tlIsInterval(e);
+      const marker=tlEl('button','tl-mark '+(interval?'tl-bar':'tl-point')+(e.active?' tl-active':''));
+      marker.type='button';marker.style.left=pct(e.start)+'%';
+      if(interval)marker.style.width=Math.max(0,pct(e.end)-pct(e.start))+'%';
+      const label=names[e.type]+' · '+tlTime(e.start,from,to)+(interval?' – '+tlTime(e.end,from,to):'')+' · '+desc(e);
+      marker.setAttribute('aria-label',label);marker.title=label;marker.onclick=()=>tlOpen(e);
+      lane.append(marker);
+    }
+    if(now>=from&&now<to){const line=tlEl('span','tl-now');line.style.left=pct(now)+'%';lane.append(line);}
+    row.append(lane);root.append(row);
+  }
+}
+function tlEventList(entries,from,to){
+  const root=$('tlEvents');root.replaceChildren();
+  $('tlCount').textContent=entries.length+' פעילויות';
+  if(!entries.length){root.append(tlEl('p','tl-empty','אין פעילות מתועדת בטווח הזה'));return;}
+  let lastDate='';
+  for(const e of entries){
+    const displayStart=Math.max(e.start,from),date=localDay(displayStart);
+    if(date!==lastDate){
+      root.append(tlEl('h3','tl-date-group',new Date(displayStart).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})));
+      lastDate=date;
+    }
+    const row=tlEl('div','tl-event tl-'+e.type);
+    const marker=tlEl('div','tl-event-icon',icons[e.type]);marker.setAttribute('aria-hidden','true');
+    const card=tlEl('button','tl-event-card');card.type='button';card.onclick=()=>tlOpen(e);
+    const heading=tlEl('div','tl-event-top');heading.append(tlEl('strong','',names[e.type]),tlEl('span','tl-event-time',time(e.start)+(tlIsInterval(e)&&!e.active?'–'+(localDay(e.start)===localDay(e.end)?time(e.end):tlDateFormat(e.end)+' '+time(e.end)):'')));
+    const details=tlEl('div','tl-event-desc',desc(e));
+    card.append(heading,details);
+    if(e.start<from)card.append(tlEl('span','tl-event-note','התחיל לפני הטווח: '+tlDateFormat(e.start)+' '+time(e.start)));
+    if(e.active)card.append(tlEl('span','tl-live-label',e.paused?'מושהה':'מתרחש עכשיו'));
+    if(e.note)card.append(tlEl('p','tl-event-note',e.note));
+    row.append(marker,card);root.append(row);
+  }
+}
+function renderTimeline(){
+  const now=Date.now(),[from,to]=tlRange(now);
+  $('tlNext').disabled=tlDay>=localDay(now);
+  const valid=Number.isFinite(from)&&Number.isFinite(to)&&to>from;
+  $('tlNowKey').classList.toggle('hidden',!(valid&&now>=from&&now<to));
+  $('tlInvalid').classList.toggle('hidden',valid);
+  $('tlContent').classList.toggle('hidden',!valid);
+  if(!valid)return;
+  $('tlRangeLabel').textContent=tlMode==='day'?new Date(from).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):tlDateFormat(from)+' '+time(from)+' – '+tlDateFormat(to)+' '+time(to);
+  const entries=tlSelect(now,from,to);
+  tlSummary(entries,from,to);tlPlot(entries,from,to,now);tlEventList(entries,from,to);
+}
+$('tlDate').value=tlDay;$('tlDate').max=localDay(Date.now());
+$('tlDate').onchange=()=>{if($('tlDate').value&&$('tlDate').value<=localDay(Date.now())){tlDay=$('tlDate').value;renderTimeline();}else $('tlDate').value=tlDay;};
+$('tlFrom').onchange=$('tlTo').onchange=tlApplyCustom;
+setInterval(()=>{if(page==='timeline'&&$('modal').classList.contains('hidden'))renderTimeline();},15000);
 </script><script src="./cloud.js"></script></body></html>
