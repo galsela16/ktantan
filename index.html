@@ -172,6 +172,54 @@ body.dark .tl-sleep{--tl-soft:#303d60;--tl-ink:#cdd8ff}
 .tl-live-label{background:var(--tl-soft);color:var(--tl-ink);border-radius:7px;font-size:11px;font-weight:700;padding:3px 7px;align-self:flex-start}
 .tl-empty{text-align:center;color:var(--muted);padding:22px 10px;background:var(--card);border-radius:16px;border:1px solid var(--line)}
 @media(max-width:365px){.tl-plot-row{grid-template-columns:54px minmax(0,1fr);gap:5px}.tl-lane-label{font-size:11px}.tl-axis-label{font-size:9px}.tl-summary{gap:5px}.tl-metric strong{font-size:19px}.tl-metric{padding:8px 4px}}
+
+/* Timeline 3.1 — a single, quiet journal with a time rail */
+#timeline{--tl-surface:var(--card);--tl-rail:var(--line)}
+#timeline .tl-heading{margin:0 2px 13px}
+#timeline .tl-heading h2{font-size:32px;letter-spacing:-1.2px}
+#timeline .tl-period{box-shadow:none;border-radius:15px}
+#timeline .tl-period button{min-height:40px;border-radius:11px}
+#timeline .tl-controls{margin-bottom:12px}
+#timeline .tl-controls input{background:var(--card);text-align:center}
+.tl-summary-panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:15px 11px 13px;margin-bottom:12px;box-shadow:var(--shadow)}
+.tl-summary-title{display:flex;justify-content:space-between;align-items:center;padding:0 4px 12px}
+.tl-summary-title h3{font-size:15px}
+#timeline .tl-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0}
+#timeline .tl-metric,#timeline .tl-metric:nth-last-child(-n+2){grid-column:auto;min-height:0;gap:5px;padding:0 3px;border:0;border-radius:0;box-shadow:none;background:none;justify-content:flex-start}
+#timeline .tl-metric+.tl-metric{border-inline-start:1px solid var(--line)}
+#timeline .tl-metric-icon{width:31px;height:31px;border-radius:50%;font-size:17px}
+#timeline .tl-metric strong{font-size:clamp(14px,4.1vw,21px);color:var(--ink);line-height:1.2;white-space:nowrap;direction:ltr}
+#timeline .tl-metric-label{font-size:11px;color:var(--muted);line-height:1.2}
+.tl-metric-extra{font-size:10px;color:var(--muted);line-height:1.15;white-space:nowrap}
+.tl-overview{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 14px;padding:0 13px}
+.tl-overview summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;font-weight:700;font-size:13px;color:var(--accent)}
+.tl-overview summary::-webkit-details-marker{display:none}
+.tl-overview summary::after{content:"+";font-size:22px;font-weight:400}
+.tl-overview[open] summary::after{content:"−"}
+.tl-overview .tl-chart-card{padding:10px 0 14px;margin:0;border:0;border-radius:0;box-shadow:none;background:none}
+.tl-journal{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:17px 13px 12px;box-shadow:var(--shadow)}
+#timeline .tl-event-heading{margin:0 3px 13px}
+#timeline .tl-event-heading h3{font-size:17px}
+#timeline .tl-events{display:flex;flex-direction:column;gap:0}
+#timeline .tl-date-group{display:flex;align-items:center;gap:9px;font-size:12px;margin:6px 2px 12px;color:var(--muted)}
+#timeline .tl-date-group:not(:first-child){margin-top:19px}
+#timeline .tl-date-group::after{content:"";height:1px;background:var(--line);flex:1}
+#timeline .tl-event{grid-template-columns:48px 32px minmax(0,1fr);gap:7px;align-items:start;padding-bottom:11px;isolation:isolate}
+#timeline .tl-event:has(+.tl-event)::after{top:20px;bottom:-20px;right:auto;inset-inline-start:70px;width:1px;background:var(--tl-rail);z-index:-1}
+.tl-time-rail{padding-top:9px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.tl-time-rail strong{font-size:14px;line-height:1.2;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:-.35px}
+.tl-time-rail small{font-size:10px;line-height:1.15;color:var(--muted);direction:ltr;white-space:nowrap}
+#timeline .tl-event-icon{width:32px;height:32px;margin-top:4px;border:3px solid var(--card);border-radius:50%;background:var(--tl-soft);color:var(--tl-ink);font-size:16px;box-shadow:0 0 0 1px var(--tl-color)}
+#timeline .tl-event-card{border:0;border-radius:15px;box-shadow:none;background:var(--tl-soft);color:var(--tl-ink);padding:10px 11px;min-height:60px;gap:3px;position:relative}
+#timeline .tl-event-top{display:flex;flex-wrap:nowrap;align-items:center;gap:5px}
+#timeline .tl-event-top strong{font-size:15px;font-weight:800;color:var(--tl-ink)}
+.tl-event-chevron{font-size:18px;line-height:1;color:var(--tl-ink);opacity:.6}
+#timeline .tl-event-desc{font-size:13px;color:var(--tl-ink);line-height:1.4;overflow-wrap:anywhere}
+#timeline .tl-event-note{color:var(--tl-ink);opacity:.9;line-height:1.35}
+#timeline .tl-live-label{border:1px solid var(--tl-color);background:var(--card);margin-top:3px}
+#timeline .tl-empty{border:0;padding:25px 5px}
+@media(max-width:365px){.tl-journal{padding-inline:10px}#timeline .tl-event{grid-template-columns:42px 28px minmax(0,1fr);gap:6px}#timeline .tl-event:has(+.tl-event)::after{inset-inline-start:61px}#timeline .tl-event-icon{width:28px;height:28px;font-size:14px}#timeline .tl-event-card{padding:9px}#timeline .tl-metric-label{font-size:10px}.tl-metric-extra{font-size:9px}.tl-time-rail strong{font-size:13px}}
+
 </style></head><body>
 <section id="accountPanel" class="card account-panel hidden" aria-label="יומן משפחתי">
   <div class="brand account-brand"><img class="brand-mark" src="./ktantan-logo-192.png" alt="" width="54" height="54"><h2>קטנטן · יומן משפחתי</h2></div>
@@ -246,13 +294,12 @@ body.dark .tl-sleep{--tl-soft:#303d60;--tl-ink:#cdd8ff}
   <div id="tlCustomControls" class="card tl-custom hidden"><div><label for="tlFrom">מתאריך ושעה</label><input type="datetime-local" id="tlFrom"></div><div><label for="tlTo">עד תאריך ושעה</label><input type="datetime-local" id="tlTo"></div></div>
   <p id="tlInvalid" class="card tl-empty hidden" role="status">שעת הסיום צריכה להיות אחרי שעת ההתחלה.</p>
   <div id="tlContent">
-    <div class="tl-summary" id="tlSummary"></div>
-    <div class="card tl-chart-card"><div class="tl-chart-heading"><h3>פעילות לאורך הטווח</h3><span id="tlNowKey" class="tl-now-key"><i></i> עכשיו</span></div><div id="tlPlot" class="tl-plot" aria-label="תזמון הפעילויות"></div><p class="tiny tl-chart-caption">הפסים מציינים את טווח הפעילות; משך ההנקה בפועל מופיע בפרטים.</p></div>
-    <div class="row tl-event-heading"><h3>כל הפעילויות</h3><span id="tlCount" class="muted"></span></div>
-    <div id="tlEvents" class="tl-events"></div>
+    <div class="tl-summary-panel"><div class="tl-summary-title"><h3>סיכום בטווח הנבחר</h3><span class="muted">במבט אחד</span></div><div class="tl-summary" id="tlSummary"></div></div>
+    <details class="tl-overview"><summary>מפת שעות · מבט על הטווח</summary><div class="tl-chart-card"><div class="tl-chart-heading"><h3>פעילות לאורך הטווח</h3><span id="tlNowKey" class="tl-now-key"><i></i> עכשיו</span></div><div id="tlPlot" class="tl-plot" aria-label="תזמון הפעילויות"></div><p class="tiny tl-chart-caption">הפסים מציינים את טווח הפעילות; משך ההנקה בפועל מופיע בפרטים.</p></div></details>
+    <div class="tl-journal"><div class="row tl-event-heading"><h3>רצף הפעילויות</h3><span id="tlCount" class="muted"></span></div><div id="tlEvents" class="tl-events"></div></div>
   </div>
 </section>
-<section id="settings" class="hidden settings"><div class="card"><h2>פרופיל התינוק</h2><label for="nameInput">שם או כינוי</label><input id="nameInput" maxlength="40" placeholder="קטנטן"><button class="primary wide" onclick="saveName()">שמירת שם</button></div><div class="card"><h2>הנתונים שלכם</h2><p data-local-only class="muted" style="margin-top:8px">הגרסה הזו שומרת נתונים בדפדפן במכשיר הנוכחי בלבד. אין עדיין סנכרון בין הורים.</p><button class="secondary wide" onclick="exportData()">ייצוא גיבוי</button><button class="secondary wide" data-local-only onclick="$('importFile').click()">שחזור מגיבוי</button><button id="cloudImport" class="secondary wide hidden" onclick="$('importFile').click()">הוספת רשומות מגיבוי ליומן המשותף</button><input class="hidden" id="importFile" type="file" accept=".json,application/json"><div class="notice">גיבוי כולל את היסטוריית הפעילות. מומלץ לשמור אותו במקום פרטי.</div><button class="danger wide" data-local-only onclick="clearData()">מחיקת כל הנתונים</button></div><p class="tiny center">קטנטן · גרסה 3.0 · כלי לתיעוד בלבד, לא להמלצות רפואיות.</p></section></main>
+<section id="settings" class="hidden settings"><div class="card"><h2>פרופיל התינוק</h2><label for="nameInput">שם או כינוי</label><input id="nameInput" maxlength="40" placeholder="קטנטן"><button class="primary wide" onclick="saveName()">שמירת שם</button></div><div class="card"><h2>הנתונים שלכם</h2><p data-local-only class="muted" style="margin-top:8px">הגרסה הזו שומרת נתונים בדפדפן במכשיר הנוכחי בלבד. אין עדיין סנכרון בין הורים.</p><button class="secondary wide" onclick="exportData()">ייצוא גיבוי</button><button class="secondary wide" data-local-only onclick="$('importFile').click()">שחזור מגיבוי</button><button id="cloudImport" class="secondary wide hidden" onclick="$('importFile').click()">הוספת רשומות מגיבוי ליומן המשותף</button><input class="hidden" id="importFile" type="file" accept=".json,application/json"><div class="notice">גיבוי כולל את היסטוריית הפעילות. מומלץ לשמור אותו במקום פרטי.</div><button class="danger wide" data-local-only onclick="clearData()">מחיקת כל הנתונים</button></div><p class="tiny center">קטנטן · גרסה 3.1 · כלי לתיעוד בלבד, לא להמלצות רפואיות.</p></section></main>
 <nav class="nav"><div class="navInner"><button class="active" data-page="home" onclick="go('home')"><span aria-hidden="true">⌂</span>מעקב</button><button data-page="history" onclick="go('history')"><span aria-hidden="true">▤</span>יומן</button><button data-page="timeline" onclick="go('timeline')"><span aria-hidden="true">◷</span>ציר זמן</button><button data-page="settings" onclick="go('settings')"><span aria-hidden="true">⚙</span>הגדרות</button></div></nav>
 <div id="modal" class="overlay hidden" onclick="if(event.target===this)closeSheet()"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="row"><h2 id="sheetTitle"></h2><button onclick="closeSheet()" aria-label="סגירה">×</button></div><form id="entryForm"><div id="fields"></div><button type="button" id="resumeBtn" class="secondary wide hidden" style="margin-top:16px" onclick="resumeFeed()">המשך טיימר הנקה</button><div class="formActions"><button type="submit" class="primary">שמירה</button><button type="button" class="secondary" onclick="closeSheet()">ביטול</button></div><button type="button" id="deleteBtn" class="danger wide hidden" style="margin-top:12px" onclick="deleteEntry()">מחיקת רשומה</button></form></div></div><div id="toast" class="toast hidden" role="status"></div>
 <script src="./config.js"></script>
@@ -485,9 +532,13 @@ function tlSummary(entries,from,to){
   const count=t=>entries.filter(e=>e.type===t).length;
   const amount=t=>entries.filter(e=>e.type===t).reduce((n,e)=>n+(Number(e.amount)||0),0);
   const sleep=entries.filter(e=>e.type==='sleep').reduce((n,e)=>n+Math.max(0,Math.min(e.end,to)-Math.max(e.start,from)),0);
-  const values=[['feed',count('feed'),'הנקות'],['bottle',count('bottle'),'בקבוקים · '+amount('bottle')+' מ״ל'],['diaper',count('diaper'),'חיתולים'],['pump',count('pump'),'שאיבות'],['sleep',dur(sleep),'שינה בטווח']];
-  for(const [type,value,label] of values){
-    const tile=tlEl('div','tl-metric tl-'+type);tile.append(tlEl('span','tl-metric-icon',icons[type]),tlEl('strong','',value),tlEl('span','tl-metric-label',label));root.append(tile);
+  const mins=Math.round(sleep/60000),sleepLabel=Math.floor(mins/60)+':'+pad(mins%60);
+  const values=[['feed',count('feed'),'הנקות',''],['bottle',count('bottle'),'בקבוקים',amount('bottle')+' מ״ל'],['diaper',count('diaper'),'חיתולים',''],['pump',count('pump'),'שאיבות',amount('pump')+' מ״ל'],['sleep',sleepLabel,'שינה','שעות:דקות']];
+  for(const [type,value,label,extra] of values){
+    const tile=tlEl('div','tl-metric tl-'+type);
+    tile.append(tlEl('span','tl-metric-icon',icons[type]),tlEl('strong','',value),tlEl('span','tl-metric-label',label));
+    if(extra)tile.append(tlEl('span','tl-metric-extra',extra));
+    root.append(tile);
   }
 }
 function tlPlot(entries,from,to,now){
@@ -535,15 +586,23 @@ function tlEventList(entries,from,to){
       lastDate=date;
     }
     const row=tlEl('div','tl-event tl-'+e.type);
+    const rail=tlEl('div','tl-time-rail');
+    rail.append(tlEl('strong','',time(e.start)));
+    if(tlIsInterval(e)&&!e.active){
+      rail.append(tlEl('small','','– '+time(e.end)));
+      if(localDay(e.start)!==localDay(e.end))rail.append(tlEl('small','',tlDateFormat(e.end)));
+    }
     const marker=tlEl('div','tl-event-icon',icons[e.type]);marker.setAttribute('aria-hidden','true');
     const card=tlEl('button','tl-event-card');card.type='button';card.onclick=()=>tlOpen(e);
-    const heading=tlEl('div','tl-event-top');heading.append(tlEl('strong','',names[e.type]),tlEl('span','tl-event-time',time(e.start)+(tlIsInterval(e)&&!e.active?'–'+(localDay(e.start)===localDay(e.end)?time(e.end):tlDateFormat(e.end)+' '+time(e.end)):'')));
-    const details=tlEl('div','tl-event-desc',desc(e));
-    card.append(heading,details);
+    const heading=tlEl('div','tl-event-top');
+    const arrow=tlEl('span','tl-event-chevron','‹');arrow.setAttribute('aria-hidden','true');
+    heading.append(tlEl('strong','',names[e.type]),arrow);
+    card.append(heading,tlEl('div','tl-event-desc',desc(e)));
     if(e.start<from)card.append(tlEl('span','tl-event-note','התחיל לפני הטווח: '+tlDateFormat(e.start)+' '+time(e.start)));
     if(e.active)card.append(tlEl('span','tl-live-label',e.paused?'מושהה':'מתרחש עכשיו'));
     if(e.note)card.append(tlEl('p','tl-event-note',e.note));
-    row.append(marker,card);root.append(row);
+    card.setAttribute('aria-label',names[e.type]+' · '+time(e.start)+' · '+desc(e)+(e.active?' · טיימר פעיל':' · עריכה'));
+    row.append(rail,marker,card);root.append(row);
   }
 }
 function renderTimeline(){
