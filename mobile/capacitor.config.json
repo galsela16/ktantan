@@ -1,0 +1,12 @@
+{
+  "appId": "com.galsela.ktantan",
+  "appName": "קטנטן",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#fbf8f4"
+  },
+  "ios": {
+    "backgroundColor": "#fbf8f4",
+    "preferredContentMode": "mobile"
+  }
+}

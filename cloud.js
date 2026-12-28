@@ -32,6 +32,8 @@ const cloud = (() => {
     }
     $('cloudImport').classList.toggle('hidden', !ready);
     $('cloudRefresh').classList.toggle('hidden', !family);
+    const localJournal = $('nativeLocalJournal');
+    if (localJournal) localJournal.disabled = busy;
   }
 
   function applyRows(rows) {
