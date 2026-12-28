@@ -10,6 +10,8 @@ const cloud = (() => {
   let client;
   let userId;
   let family;
+  let privateJournal = false;
+  let registrationAvailable = false;
   let channel;
   let generation = 0;
   let records = new Map();
@@ -55,8 +57,15 @@ const cloud = (() => {
     return AbortSignal.timeout(10000);
   }
 
+  function journalName() {
+    return privateJournal ? 'היומן הפרטי' : 'היומן המשותף';
+  }
+
   async function snapshot(household) {
-    const {data, error} = await client.rpc('ktantan_snapshot', {p_household: household}).abortSignal(requestTimeout());
+    const request = privateJournal
+      ? client.rpc('ktantan_private_snapshot')
+      : client.rpc('ktantan_snapshot', {p_household: household});
+    const {data, error} = await request.abortSignal(requestTimeout());
     if (error) throw error;
     if (!Array.isArray(data)) throw new Error('Membership unavailable');
     return data;
@@ -80,7 +89,7 @@ const cloud = (() => {
       const rows = await snapshot(family);
       if (version !== generation || write !== writeSequence || busy) return;
       applyRows(rows);
-      describe('היומן המשותף מעודכן');
+      describe(journalName() + ' מעודכן');
     } catch {
       if (version === generation && write === writeSequence && !busy) showLoadError();
     } finally {
@@ -112,35 +121,43 @@ const cloud = (() => {
     clearTimeout(refreshTimer);
     channel = null;
     family = null;
+    privateJournal = false;
     records.clear();
     ready = busy = loading = refreshAgain = false;
     closeSheet();
     db = {...fresh(), dark: db.dark};
     render();
     form.classList.toggle('hidden', !!userId);
+    $('cloudRegistration').classList.toggle('hidden', !!userId || !registrationAvailable);
+    $('cloudRegisterPassword').value = '';
     $('cloudLogout').classList.toggle('hidden', !userId);
     updateControls();
     if (!userId) {
       describe('היכנסו עם החשבון האישי שלכם.');
       return;
     }
-    describe('פותח את היומן המשותף…');
+    describe('פותח את היומן…');
     try {
       const {data, error} = await client.from('ktantan_members')
         .select('household_id').maybeSingle().abortSignal(requestTimeout());
       if (version !== generation) return;
       if (error) throw error;
-      if (!data) {
-        describe('החשבון עדיין לא שויך ליומן משפחתי.');
-        return;
+      if (!data && !registrationAvailable) {
+        if (!(await checkRegistration()) || version !== generation) {
+          if (version === generation) describe('החשבון עדיין לא שויך ליומן משפחתי.');
+          return;
+        }
       }
-      family = data.household_id;
-      channel = client.channel('ktantan-' + family).on('postgres_changes', {
-        event: '*', schema: 'public', table: 'ktantan_records',
-        filter: 'household_id=eq.' + family,
-      }, queueRefresh).subscribe(state => {
-        if (state === 'SUBSCRIBED' && version === generation) queueRefresh();
-      });
+      privateJournal = !data;
+      family = data?.household_id ?? userId;
+      if (!privateJournal) {
+        channel = client.channel('ktantan-' + family).on('postgres_changes', {
+          event: '*', schema: 'public', table: 'ktantan_records',
+          filter: 'household_id=eq.' + family,
+        }, queueRefresh).subscribe(state => {
+          if (state === 'SUBSCRIBED' && version === generation) queueRefresh();
+        });
+      }
       await refresh();
     } catch {
       if (version === generation) describe('לא ניתן לפתוח את היומן. נסו להתחבר מחדש.');
@@ -179,15 +196,17 @@ const cloud = (() => {
     const household = family;
     queueMicrotask(async () => {
       if (version !== generation) return;
-      describe('שומר ביומן המשותף…');
+      describe('שומר את השינויים…');
       let message;
       try {
-        const {error} = await client.rpc('ktantan_apply', {p_household: household, p_changes: changes})
-          .abortSignal(requestTimeout());
+        const request = privateJournal
+          ? client.rpc('ktantan_private_apply', {p_changes: changes})
+          : client.rpc('ktantan_apply', {p_household: household, p_changes: changes});
+        const {error} = await request.abortSignal(requestTimeout());
         if (error) throw error;
-        message = 'נשמר ביומן המשותף';
+        message = 'השינויים נשמרו';
       } catch (error) {
-        message = error.code === '40001' ? 'הרשומה השתנתה באייפון השני. בדקו אותה ונסו שוב.'
+        message = error.code === '40001' ? 'הרשומה השתנתה במכשיר אחר. בדקו אותה ונסו שוב.'
           : 'לא ניתן היה לאשר את השמירה. בדקו את היומן לפני ניסיון נוסף.';
       } finally {
         // Reload the authoritative state even when the write response was lost.
@@ -196,7 +215,7 @@ const cloud = (() => {
           const rows = await snapshot(household);
           if (version !== generation) return;
           applyRows(rows);
-          describe('היומן המשותף מעודכן');
+          describe(journalName() + ' מעודכן');
         } catch {
           if (version === generation) showLoadError();
         } finally {
@@ -221,10 +240,47 @@ const cloud = (() => {
       toast('אין רשומות חדשות בגיבוי');
       return;
     }
-    if (!confirm('להוסיף ליומן המשותף ' + additions.length + ' רשומות מהגיבוי?')) return;
+    if (!confirm('להוסיף ' + additions.length + ' רשומות מהגיבוי?')) return;
     db.entries.push(...additions);
     save();
     render();
+  }
+
+  async function checkRegistration() {
+    try {
+      const {data, error} = await client.rpc('ktantan_private_accounts_available').abortSignal(requestTimeout());
+      registrationAvailable = !error && data === true;
+    } catch {
+      registrationAvailable = false;
+    }
+    $('cloudRegistration').classList.toggle('hidden', !!userId || !registrationAvailable);
+    return registrationAvailable;
+  }
+
+  async function register(event) {
+    event.preventDefault();
+    if (!registrationAvailable || userId) return;
+    const submit = $('cloudRegisterSubmit');
+    const password = $('cloudRegisterPassword');
+    if (submit.disabled) return;
+    const email = $('cloudRegisterEmail').value.trim();
+    submit.disabled = true;
+    try {
+      const {data, error} = await client.auth.signUp({
+        email,
+        password: password.value,
+        options: {emailRedirectTo: 'https://galsela16.github.io/ktantan/'},
+      });
+      if (error) throw error;
+      $('cloudRegistration').open = false;
+      $('cloudEmail').value = email;
+      if (!data.session) describe('בדקו אם קיבלתם הודעה לאימות המייל, ואז היכנסו עם החשבון שלכם.');
+    } catch {
+      describe('לא ניתן לפתוח חשבון כרגע. אם כבר נרשמתם, נסו להיכנס.');
+    } finally {
+      password.value = '';
+      submit.disabled = false;
+    }
   }
 
   async function start() {
@@ -250,6 +306,8 @@ const cloud = (() => {
       return;
     }
     userId = null;
+    $('cloudRegisterForm').onsubmit = register;
+    void checkRegistration();
     client.auth.onAuthStateChange((_event, session) => {
       setTimeout(() => void openSession(session), 0);
     });

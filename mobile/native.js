@@ -48,11 +48,11 @@ document.addEventListener('DOMContentLoaded', () => {
   controls.innerHTML = `
     <h2>היומן שלי</h2>
     <p class="muted" id="nativeJournalType"></p>
-    <button type="button" id="nativeSharedJournal" class="secondary wide hidden">כניסה ליומן משפחתי קיים</button>
+    <button type="button" id="nativeSharedJournal" class="secondary wide hidden">כניסה או פתיחת חשבון</button>
     <p><a href="./privacy.html">פרטיות ומידע על הנתונים</a></p>
   `;
   $('settings').prepend(controls);
-  $('nativeJournalType').textContent = usesSharedJournal ? 'יומן משפחתי משותף' : 'יומן אישי במכשיר הזה';
+  $('nativeJournalType').textContent = usesSharedJournal ? 'יומן בחשבון' : 'יומן אישי במכשיר הזה';
   if (canUseSharedJournal && !usesSharedJournal) {
     $('nativeSharedJournal').classList.remove('hidden');
     $('nativeSharedJournal').onclick = () => switchNativeJournal(true);

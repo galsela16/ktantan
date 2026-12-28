@@ -242,6 +242,16 @@ body.dark .tl-sleep{--tl-soft:#303d60;--tl-ink:#cdd8ff}
     <input id="cloudPassword" type="password" dir="ltr" autocomplete="current-password" required>
     <button id="cloudSubmit" class="primary wide">כניסה</button>
   </form>
+  <details id="cloudRegistration" class="hidden">
+    <summary>פתיחת חשבון אישי</summary>
+    <form id="cloudRegisterForm">
+      <label for="cloudRegisterEmail">כתובת האימייל שלך</label>
+      <input id="cloudRegisterEmail" type="email" dir="ltr" autocomplete="email" required>
+      <label for="cloudRegisterPassword">סיסמה (8 תווים לפחות)</label>
+      <input id="cloudRegisterPassword" type="password" dir="ltr" autocomplete="new-password" minlength="8" required>
+      <button id="cloudRegisterSubmit" class="primary wide">יצירת חשבון</button>
+    </form>
+  </details>
   <button id="cloudRefresh" type="button" class="pill hidden">רענון היומן</button>
   <button id="cloudLogout" type="button" class="pill hidden">התנתקות</button>
 </section>
@@ -312,7 +322,7 @@ body.dark .tl-sleep{--tl-soft:#303d60;--tl-ink:#cdd8ff}
     <div class="tl-journal"><div class="row tl-event-heading"><h3>רצף הפעילויות</h3><span id="tlCount" class="muted"></span></div><div id="tlEvents" class="tl-events"></div></div>
   </div>
 </section>
-<section id="settings" class="hidden settings"><div class="card"><h2>פרופיל התינוק</h2><label for="nameInput">שם או כינוי</label><input id="nameInput" maxlength="40" placeholder="קטנטן"><button class="primary wide" onclick="saveName()">שמירת שם</button></div><div class="card"><h2>הנתונים שלכם</h2><p data-local-only class="muted" style="margin-top:8px">הגרסה הזו שומרת נתונים בדפדפן במכשיר הנוכחי בלבד. אין עדיין סנכרון בין הורים.</p><button class="secondary wide" onclick="exportData()">ייצוא גיבוי</button><button class="secondary wide" data-local-only onclick="$('importFile').click()">שחזור מגיבוי</button><button id="cloudImport" class="secondary wide hidden" onclick="$('importFile').click()">הוספת רשומות מגיבוי ליומן המשותף</button><input class="hidden" id="importFile" type="file" accept=".json,application/json"><div class="notice">גיבוי כולל את היסטוריית הפעילות. מומלץ לשמור אותו במקום פרטי.</div><button class="danger wide" data-local-only onclick="clearData()">מחיקת כל הנתונים</button></div><p class="tiny center">קטנטן · גרסה 3.3 · כלי לתיעוד בלבד, לא להמלצות רפואיות.</p></section></main>
+<section id="settings" class="hidden settings"><div class="card"><h2>פרופיל התינוק</h2><label for="nameInput">שם או כינוי</label><input id="nameInput" maxlength="40" placeholder="קטנטן"><button class="primary wide" onclick="saveName()">שמירת שם</button></div><div class="card"><h2>הנתונים שלכם</h2><p data-local-only class="muted" style="margin-top:8px">הגרסה הזו שומרת נתונים בדפדפן במכשיר הנוכחי בלבד. אין עדיין סנכרון בין הורים.</p><button class="secondary wide" onclick="exportData()">ייצוא גיבוי</button><button class="secondary wide" data-local-only onclick="$('importFile').click()">שחזור מגיבוי</button><button id="cloudImport" class="secondary wide hidden" onclick="$('importFile').click()">הוספת רשומות מגיבוי ליומן</button><input class="hidden" id="importFile" type="file" accept=".json,application/json"><div class="notice">גיבוי כולל את היסטוריית הפעילות. מומלץ לשמור אותו במקום פרטי.</div><button class="danger wide" data-local-only onclick="clearData()">מחיקת כל הנתונים</button></div><p class="tiny center">קטנטן · גרסה 3.3 · כלי לתיעוד בלבד, לא להמלצות רפואיות.</p></section></main>
 <nav class="nav"><div class="navInner"><button class="active" data-page="home" onclick="go('home')"><span aria-hidden="true">⌂</span>מעקב</button><button data-page="history" onclick="go('history')"><span aria-hidden="true">▤</span>יומן</button><button data-page="timeline" onclick="go('timeline')"><span aria-hidden="true">◷</span>ציר זמן</button><button data-page="settings" onclick="go('settings')"><span aria-hidden="true">⚙</span>הגדרות</button></div></nav>
 <div id="modal" class="overlay hidden" onclick="if(event.target===this)closeSheet()"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="row"><h2 id="sheetTitle"></h2><button onclick="closeSheet()" aria-label="סגירה">×</button></div><form id="entryForm"><div id="fields"></div><button type="button" id="resumeBtn" class="secondary wide hidden" style="margin-top:16px" onclick="resumeFeed()">המשך טיימר הנקה</button><button type="button" id="sleepResumeBtn" class="secondary wide hidden" style="margin-top:16px" onclick="resumeEditedSleep()">המשך טיימר שינה</button><div class="formActions"><button type="submit" class="primary">שמירה</button><button type="button" class="secondary" onclick="closeSheet()">ביטול</button></div><button type="button" id="deleteBtn" class="danger wide hidden" style="margin-top:12px" onclick="deleteEntry()">מחיקת רשומה</button></form></div></div><div id="toast" class="toast hidden" role="status"></div>
 <script src="./config.js"></script>
