@@ -1,0 +1,19 @@
+name: iOS compilation check on Intel
+on:
+  push:
+    branches:
+      - validate-ktantan-ios-intel
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-26-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix mobile
+      - run: npm run --prefix mobile ios
+      - run: xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
