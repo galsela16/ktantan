@@ -607,7 +607,22 @@ function tickMode() {
     return entry.type === mode && (!latest || (mode==='feed'?(entry.end||entry.start)>(latest.end||latest.start):entry.start>latest.start)) ? entry : latest;
   }, null);
   $('modeLastLabel').textContent = modes[mode].last;
-  $('modeLastDetail').textContent = last ? ago(last.end || last.start) + ' · ' + desc(last) : 'אין תיעוד עדיין';
+  const detail = $('modeLastDetail');
+  if (!last) {
+    detail.textContent = 'אין תיעוד עדיין';
+    return;
+  }
+
+  const elapsed = ago(last.end || last.start);
+  const description = desc(last);
+  if (mode === 'feed') {
+    const date = localDay(last.start) === localDay(Date.now())
+      ? ''
+      : new Date(last.start).toLocaleDateString('he-IL', {day:'numeric', month:'numeric'}) + ' ';
+    detail.textContent = `התחלה ${date}${time(last.start)} · הסתיימה ${elapsed} · ${description}`;
+  } else {
+    detail.textContent = `${elapsed} · ${description}`;
+  }
 }
 
 function openModeHistory() {
